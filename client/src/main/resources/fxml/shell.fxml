@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<StackPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+           fx:id="root" fx:controller="com.cinema.client.ShellController" styleClass="root-bg">
+  <Pane fx:id="ambient" mouseTransparent="true"/>
+  <BorderPane fx:id="layout">
+    <top>
+      <HBox alignment="CENTER_LEFT" spacing="10" styleClass="nav-bar">
+        <padding>
+          <Insets top="12" right="22" bottom="12" left="22"/>
+        </padding>
+        <Label text="CINEMA·AI" styleClass="logo"/>
+        <Button fx:id="navMovies" text="Movies" styleClass="nav-btn" onAction="#onMovies"/>
+        <Button fx:id="navBookings" text="My Bookings" styleClass="nav-btn" onAction="#onBookings"/>
+        <Button fx:id="navAdmin" text="Admin" styleClass="nav-btn" onAction="#onAdmin" managed="false" visible="false"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label fx:id="pointsLabel" styleClass="points-chip"/>
+        <Button fx:id="notifBtn" text="Notifications" styleClass="ghost-btn" onAction="#onNotifications"/>
+        <Button fx:id="chatBtn" text="CineBot" styleClass="ghost-btn" onAction="#onChat"/>
+        <Label fx:id="userLabel" styleClass="user-chip"/>
+        <Button text="Logout" styleClass="danger-btn" onAction="#onLogout"/>
+      </HBox>
+    </top>
+    <center>
+      <StackPane fx:id="contentHost"/>
+    </center>
+  </BorderPane>
+</StackPane>

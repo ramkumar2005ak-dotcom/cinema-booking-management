@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<StackPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+           fx:id="root" fx:controller="com.cinema.client.LoginController" styleClass="root-bg">
+  <ImageView fx:id="bgImage" preserveRatio="false" opacity="0.30"/>
+  <Region styleClass="login-overlay"/>
+  <VBox fx:id="card" alignment="CENTER" spacing="12" styleClass="glass"
+        prefWidth="430" maxWidth="430" maxHeight="-Infinity">
+    <padding>
+      <Insets top="34" right="38" bottom="30" left="38"/>
+    </padding>
+    <Label text="CINEMA·AI" styleClass="brand-title"/>
+    <Label text="Smart movie ticket booking" styleClass="muted"/>
+    <Label fx:id="modeTitle" text="Welcome back" styleClass="page-title">
+      <VBox.margin>
+        <Insets top="14"/>
+      </VBox.margin>
+    </Label>
+    <TextField fx:id="nameField" promptText="Full name" managed="false" visible="false"/>
+    <TextField fx:id="emailField" promptText="Email address"/>
+    <PasswordField fx:id="passwordField" promptText="Password"/>
+    <Label fx:id="errorLabel" styleClass="error-label" wrapText="true" managed="false" visible="false"/>
+    <Button fx:id="submitBtn" text="Sign in" styleClass="primary-btn" maxWidth="Infinity"
+            defaultButton="true" onAction="#onSubmit"/>
+    <Hyperlink fx:id="toggleLink" text="New here? Create an account" onAction="#onToggle"/>
+    <Label fx:id="hintLabel" styleClass="muted" wrapText="true" textAlignment="CENTER"
+           text="Demo customer: demo@cinema.local / Demo@1234&#10;Admin: admin@cinema.local / Admin@123"/>
+  </VBox>
+</StackPane>
